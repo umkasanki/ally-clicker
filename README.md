@@ -11,6 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="https://umkasanki.github.io/ally-tools/clicker.html"><b>Website</b></a> ·
+  <a href="https://umkasanki.github.io/ally-tools/install.html?app=clicker">Installation guide</a> ·
+  <a href="https://umkasanki.github.io/ally-tools/">Ally Tools</a>
+</p>
+
+<p align="center">
   <img src="docs/images/hero.png" width="560" alt="The AllyClicker panel next to a dialog">
 </p>
 
