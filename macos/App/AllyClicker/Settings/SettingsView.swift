@@ -97,6 +97,11 @@ struct SettingsView: View {
                                      range: 0...15, step: 1, unit: "min",
                                      help: "Optional safety: clear the armed action after this long with no cursor movement. 0 = never (default) — the armed action then stays until you swipe it away or pick another.")
                     }
+                    section("Screenshots", intro: "The panel stays on screen either way.") {
+                        toggleRow("Hide from screenshots and screen recordings",
+                                  $model.settings.appearance.hideFromCapture,
+                                  help: "Leaves the panel, the scroll anchor and the click ripple out of every capture, screen sharing included. Turn it off to photograph them.")
+                    }
                     section("Drag", intro: "With Drag armed, hold still at the start point until the button presses down (Drag press), move to the destination, then hold still again until it releases (Drag release). Used for dragging and selecting.") {
                         ValueControl(title: "Drag press", value: seconds($model.settings.timing.autoSelectDownMs),
                                      range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,
@@ -169,11 +174,6 @@ struct SettingsView: View {
                 section("Visual feedback", intro: "A cue you can see, independent of the sounds above.") {
                     toggleRow("Visual click feedback", $model.settings.appearance.clickFeedback,
                               help: "Show a brief ripple at the cursor when a click or drag fires.")
-                }
-                section("Screenshots", intro: "The panel stays on screen either way.") {
-                    toggleRow("Hide from screenshots and screen recordings",
-                              $model.settings.appearance.hideFromCapture,
-                              help: "Leaves the panel, the scroll anchor and the click ripple out of every capture, screen sharing included. Turn it off to photograph them.")
                 }
             }
             .padding(20)

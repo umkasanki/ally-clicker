@@ -7,7 +7,7 @@
 
 ## Hide from screenshots (2026-11-09) — released in v0.2.8
 
-Settings > Appearance > Screenshots: "Hide from screenshots and screen recordings"
+Settings > Behavior > Screenshots (moved from Effects on 2026-11-28): "Hide from screenshots and screen recordings"
 (`appearance.hideFromCapture`, default on). The panel, the scroll anchor dot and the
 click ripple get `sharingType = .none` (`PanelWindow.setHiddenFromCapture`), so every
 capture shows what is under them while they stay on screen; the Settings window is
