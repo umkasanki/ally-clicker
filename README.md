@@ -298,3 +298,7 @@ confirmed, on Windows as well).
 Inspired by **[Point-N-Click](https://polital.com/pnc/)** by Polital Enterprises — a Windows dwell-click tool.  
 Action button icon style inspired by [DwellClick](https://github.com/pilotmoon/DwellClick) by Pilotmoon.  
 Auto-scroll algorithm based on [LinearMouse](https://github.com/linearmouse/linearmouse) (MIT).
+
+## License
+
+[MIT](LICENSE)
