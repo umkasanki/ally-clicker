@@ -41,6 +41,9 @@ final class PanelViewController: ZoneMapping {
     private var orientation: Settings.Panel.Orientation
     private var isHorizontal: Bool { orientation == .horizontal }
     private(set) var isCollapsed = false
+    /// The opacity set in Settings, and the fade a full-screen film puts on it.
+    private var baseAlpha: CGFloat = 1
+    private var dimFactor: CGFloat = 1
 
     // Drop tolerance/time for panel move mode (reuse the user's tuned values).
     private var dropRadius: Double
@@ -145,6 +148,15 @@ final class PanelViewController: ZoneMapping {
         applyLayout(animated: false)
     }
 
+    /// Fade for a full-screen film (`factor` below 1) or come back (1).
+    func setDim(_ factor: CGFloat, duration: TimeInterval) {
+        dimFactor = factor
+        NSAnimationContext.runAnimationGroup { ctx in
+            ctx.duration = duration
+            window.animator().alphaValue = baseAlpha * dimFactor
+        }
+    }
+
     /// Rebuild the panel's buttons/size/orientation/transparency from edited
     /// settings, in place (same instance + window, so the DwellController's mapper
     /// reference stays valid). Called on save when any of those changed.
@@ -175,7 +187,8 @@ final class PanelViewController: ZoneMapping {
         pillTarget = nil
         pill.isHidden = true
 
-        window.alphaValue = CGFloat(settings.appearance.transparency) / 255.0
+        baseAlpha = CGFloat(settings.appearance.transparency) / 255.0
+        window.alphaValue = baseAlpha * dimFactor
 
         // With no user-set position, re-dock to the orientation's default (e.g.
         // switching to horizontal jumps to top-center). applyLayout then keeps this

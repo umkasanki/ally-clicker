@@ -6,6 +6,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settings = Settings()
 
     private var panel: PanelViewController!
+    /// Fades the panel while a film plays full screen.
+    private let videoDimmer = VideoDimmer()
     private var controller: DwellController!
     private var runner: DwellRunner!
     private let injector = CGMouseInjector()
@@ -81,6 +83,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startDwelling() {
         panel = PanelViewController(settings: settings)
+        videoDimmer.onChange = { [weak self] dimmed in
+            guard let self else { return }
+            self.panel.setDim(dimmed ? VideoDimmer.fadedAlpha : 1, duration: VideoDimmer.transition)
+            // Fading also lets go of the armed action, asked for on 2026-12-13:
+            // a pointer resting on the film must not click it. A drag in
+            // progress lets go of its button first, so none is left down.
+            if dimmed {
+                self.controller.releaseHeldButton()
+                self.controller.clearArmed()
+                self.dragArmedClearedAt = nil   // not the start of a panel move
+            }
+        }
+        videoDimmer.isEnabled = settings.appearance.fadeDuringVideo
 
         controller = DwellController(
             settings: settings,
@@ -229,6 +244,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         sound.armVolume      = SoundPlayer.level(edited.appearance.armVolume)
         clickFeedback.enabled = edited.appearance.clickFeedback
         PanelWindow.setHiddenFromCapture(edited.appearance.hideFromCapture)
+        videoDimmer.isEnabled = edited.appearance.fadeDuringVideo
         controller.updateSettings(edited)   // engine reads these each tick
         rebuildAutoScroller()               // captures config/dwell at build time
 

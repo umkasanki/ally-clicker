@@ -102,6 +102,11 @@ struct SettingsView: View {
                                   $model.settings.appearance.hideFromCapture,
                                   help: "Leaves the panel, the scroll anchor and the click ripple out of every capture, screen sharing included. Turn it off to photograph them.")
                     }
+                    section("Video", intro: "While a film plays full screen, the panel fades almost away and the armed action is cleared. Point at the panel to bring it back; it fades again 30 seconds later.") {
+                        toggleRow("Fade during full-screen video",
+                                  $model.settings.appearance.fadeDuringVideo,
+                                  help: "Off, the panel stays as it is over full-screen video.")
+                    }
                     section("Drag", intro: "With Drag armed, hold still at the start point until the button presses down (Drag press), move to the destination, then hold still again until it releases (Drag release). Used for dragging and selecting.") {
                         ValueControl(title: "Drag press", value: seconds($model.settings.timing.autoSelectDownMs),
                                      range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,

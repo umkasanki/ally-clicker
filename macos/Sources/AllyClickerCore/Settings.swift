@@ -275,6 +275,9 @@ extension Settings {
         /// screenshots and screen recordings; they stay on screen. Off, they can
         /// be photographed.
         public var hideFromCapture: Bool = true
+        /// While a film plays full screen, fade the panel almost away until the
+        /// pointer comes to it.
+        public var fadeDuringVideo: Bool = true
 
         public init() {}
 
@@ -295,6 +298,7 @@ extension Settings {
             let rawScale = try c.decodeIfPresent(Double.self, forKey: .iconScale) ?? d.iconScale
             iconScale = min(max(rawScale, 0.5), 2.0)
             hideFromCapture = try c.decodeIfPresent(Bool.self, forKey: .hideFromCapture) ?? d.hideFromCapture
+            fadeDuringVideo = try c.decodeIfPresent(Bool.self, forKey: .fadeDuringVideo) ?? d.fadeDuringVideo
         }
     }
 }
