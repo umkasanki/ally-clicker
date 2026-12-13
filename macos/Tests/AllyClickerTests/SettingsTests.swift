@@ -45,6 +45,29 @@ final class SettingsTests: XCTestCase {
         XCTAssertFalse(back.appearance.hideFromCapture)
     }
 
+    func testFadeSettingsDefaultOnSurviveOlderFilesAndClampTheDelay() throws {
+        let fresh = Settings().appearance
+        XCTAssertTrue(fresh.fadeDuringVideo)
+        XCTAssertTrue(fresh.fadeWhenIdle)
+        XCTAssertEqual(fresh.idleFadeSeconds, 300)
+        let old = try Settings.load(from: #"{"appearance":{"clickFeedback":false}}"#.data(using: .utf8)!)
+        XCTAssertTrue(old.appearance.fadeDuringVideo)
+        XCTAssertTrue(old.appearance.fadeWhenIdle)
+        XCTAssertEqual(old.appearance.idleFadeSeconds, 300)
+        let low = try Settings.load(from: #"{"appearance":{"idleFadeSeconds":5}}"#.data(using: .utf8)!)
+        XCTAssertEqual(low.appearance.idleFadeSeconds, 60)
+        let high = try Settings.load(from: #"{"appearance":{"idleFadeSeconds":99999}}"#.data(using: .utf8)!)
+        XCTAssertEqual(high.appearance.idleFadeSeconds, 3600)
+        var s = Settings()
+        s.appearance.fadeDuringVideo = false
+        s.appearance.fadeWhenIdle = false
+        s.appearance.idleFadeSeconds = 720
+        let back = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s))
+        XCTAssertFalse(back.appearance.fadeDuringVideo)
+        XCTAssertFalse(back.appearance.fadeWhenIdle)
+        XCTAssertEqual(back.appearance.idleFadeSeconds, 720)
+    }
+
     func testEmptyJSONDecodesToAllDefaults() throws {
         let data = "{}".data(using: .utf8)!
         let decoded = try Settings.load(from: data)

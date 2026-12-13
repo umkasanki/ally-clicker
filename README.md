@@ -85,8 +85,12 @@ pressed that isn't.
 Stack the buttons in a column or a row (horizontal docks top-center by default).
 Dwell the **ON/OFF** button to collapse the panel down to that one button and back;
 with **Launch collapsed** it starts that way. The panel stays on screen when the
-display arrangement or resolution changes. While a video plays full screen, the panel
-fades almost away and the armed action is cleared; point at the panel to bring it back.
+display arrangement or resolution changes.
+
+**Out of the way when not in use:** after a few minutes with no pointer movement (5 by
+default, set in Settings) the panel fades almost away, and any movement brings it back.
+While a video plays full screen it fades too, and comes back only when you point at it.
+Either way the armed action is cleared, so a resting pointer clicks nothing.
 
 **Move the panel hands-free:** arm **Drag**, then dwell the **ON/OFF** button — the
 panel follows the cursor until you hold still to drop it. The position is remembered.

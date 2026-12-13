@@ -94,6 +94,8 @@ final class PanelViewController: ZoneMapping {
         let initialFrame = Self.clampToScreen(
             NSRect(x: origin.x, y: origin.y, width: panelW, height: panelH))
         window = PanelWindow(contentRect: initialFrame)
+        baseAlpha = CGFloat(settings.appearance.transparency) / 255.0
+        window.alphaValue = baseAlpha
         container.frame = NSRect(x: 0, y: 0, width: panelW, height: panelH)
         container.wantsLayer = true
         container.layer?.cornerRadius = width * 0.10   // 10% of panel width
@@ -148,7 +150,7 @@ final class PanelViewController: ZoneMapping {
         applyLayout(animated: false)
     }
 
-    /// Fade for a full-screen film (`factor` below 1) or come back (1).
+    /// Fade (`factor` below 1) or come back (1).
     func setDim(_ factor: CGFloat, duration: TimeInterval) {
         dimFactor = factor
         NSAnimationContext.runAnimationGroup { ctx in

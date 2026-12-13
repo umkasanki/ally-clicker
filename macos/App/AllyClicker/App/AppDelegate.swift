@@ -6,8 +6,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var settings = Settings()
 
     private var panel: PanelViewController!
-    /// Fades the panel while a film plays full screen.
-    private let videoDimmer = VideoDimmer()
+    /// Fades the panel while a film plays full screen or nobody is at the Mac.
+    private let dimmer = AutoDimmer()
     private var controller: DwellController!
     private var runner: DwellRunner!
     private let injector = CGMouseInjector()
@@ -83,20 +83,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func startDwelling() {
         panel = PanelViewController(settings: settings)
-        videoDimmer.onChange = { [weak self] dimmed in
-            guard let self else { return }
-            self.panel.setDim(dimmed ? VideoDimmer.fadedAlpha : 1, duration: VideoDimmer.transition)
-            // Fading also lets go of the armed action, asked for on 2026-12-13:
-            // a pointer resting on the film must not click it. A drag in
-            // progress lets go of its button first, so none is left down.
-            if dimmed {
-                self.controller.releaseHeldButton()
-                self.controller.clearArmed()
-                self.dragArmedClearedAt = nil   // not the start of a panel move
-            }
-        }
-        videoDimmer.isEnabled = settings.appearance.fadeDuringVideo
-
         controller = DwellController(
             settings: settings,
             sampler: CursorSampler(),
@@ -187,6 +173,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return self.autoScroller?.isActive == true || self.panel.isMoving
         }
         runner.start()
+
+        dimmer.onChange = { [weak self] dimmed in
+            guard let self else { return }
+            self.panel.setDim(dimmed ? AutoDimmer.fadedAlpha : 1, duration: AutoDimmer.transition)
+            // Fading also lets go of the armed action, for a film and for an
+            // idle Mac alike, asked for on 2026-12-13: a pointer resting on the
+            // film, or wherever it was left, must not click it. A drag in
+            // progress lets go of its button first, so none is left down.
+            if dimmed {
+                self.controller.releaseHeldButton()
+                // Before clearing: a scroll that ends re-arms Left.
+                self.autoScroller?.stop()
+                self.controller.clearArmed()
+                self.dragArmedClearedAt = nil   // not the start of a panel move
+            }
+        }
+        // Last, once the controller exists: a film already playing fades the
+        // panel, and clears the armed action, at once.
+        dimmer.idleDelay = TimeInterval(settings.appearance.idleFadeSeconds)
+        dimmer.fadesDuringVideo = settings.appearance.fadeDuringVideo
+        dimmer.fadesWhenIdle = settings.appearance.fadeWhenIdle
     }
 
     /// (Re)build the auto-scroller from current settings (captures config + dwell).
@@ -244,7 +251,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         sound.armVolume      = SoundPlayer.level(edited.appearance.armVolume)
         clickFeedback.enabled = edited.appearance.clickFeedback
         PanelWindow.setHiddenFromCapture(edited.appearance.hideFromCapture)
-        videoDimmer.isEnabled = edited.appearance.fadeDuringVideo
+        dimmer.idleDelay = TimeInterval(edited.appearance.idleFadeSeconds)
+        dimmer.fadesDuringVideo = edited.appearance.fadeDuringVideo
+        dimmer.fadesWhenIdle = edited.appearance.fadeWhenIdle
         controller.updateSettings(edited)   // engine reads these each tick
         rebuildAutoScroller()               // captures config/dwell at build time
 

@@ -102,10 +102,16 @@ struct SettingsView: View {
                                   $model.settings.appearance.hideFromCapture,
                                   help: "Leaves the panel, the scroll anchor and the click ripple out of every capture, screen sharing included. Turn it off to photograph them.")
                     }
-                    section("Video", intro: "While a film plays full screen, the panel fades almost away and the armed action is cleared. Point at the panel to bring it back; it fades again 30 seconds later.") {
+                    section("Fading", intro: "The panel fades almost away when it is not needed, and the armed action is cleared.") {
+                        toggleRow("Fade when inactive",
+                                  $model.settings.appearance.fadeWhenIdle,
+                                  help: "Fades when the pointer has not moved for the time below. Moving it brings the panel back at once.")
+                        ValueControl(title: "Inactive after", value: minutes($model.settings.appearance.idleFadeSeconds),
+                                     range: 1...60, step: 1, unit: "min",
+                                     help: "How long the pointer must stay still before the panel fades.")
                         toggleRow("Fade during full-screen video",
                                   $model.settings.appearance.fadeDuringVideo,
-                                  help: "Off, the panel stays as it is over full-screen video.")
+                                  help: "While a film plays full screen, moving the pointer does not count: point at the panel to bring it back. It fades again 30 seconds later.")
                     }
                     section("Drag", intro: "With Drag armed, hold still at the start point until the button presses down (Drag press), move to the destination, then hold still again until it releases (Drag release). Used for dragging and selecting.") {
                         ValueControl(title: "Drag press", value: seconds($model.settings.timing.autoSelectDownMs),

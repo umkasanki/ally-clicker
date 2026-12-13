@@ -278,6 +278,12 @@ extension Settings {
         /// While a film plays full screen, fade the panel almost away until the
         /// pointer comes to it.
         public var fadeDuringVideo: Bool = true
+        /// Fade the panel almost away after the pointer has stood still for
+        /// `idleFadeSeconds`; any movement brings it back.
+        public var fadeWhenIdle: Bool = true
+        /// How long the pointer must stand still before `fadeWhenIdle` fades:
+        /// 1 to 60 minutes, set in whole minutes.
+        public var idleFadeSeconds: Int = 300
 
         public init() {}
 
@@ -299,6 +305,9 @@ extension Settings {
             iconScale = min(max(rawScale, 0.5), 2.0)
             hideFromCapture = try c.decodeIfPresent(Bool.self, forKey: .hideFromCapture) ?? d.hideFromCapture
             fadeDuringVideo = try c.decodeIfPresent(Bool.self, forKey: .fadeDuringVideo) ?? d.fadeDuringVideo
+            fadeWhenIdle = try c.decodeIfPresent(Bool.self, forKey: .fadeWhenIdle) ?? d.fadeWhenIdle
+            let rawIdle = try c.decodeIfPresent(Int.self, forKey: .idleFadeSeconds) ?? d.idleFadeSeconds
+            idleFadeSeconds = min(max(rawIdle, 60), 3600)
         }
     }
 }
