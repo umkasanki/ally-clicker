@@ -35,6 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         BackgroundCursor.enable()   // allow cursor changes while never-active
         settings = settingsStore.load()
+        LoginItem.claim()   // undo a dev build that took over the login item
         // Before the panel is made; the overlays made already are updated here.
         PanelWindow.setHiddenFromCapture(settings.appearance.hideFromCapture)
         sound.enabled = settings.appearance.audio

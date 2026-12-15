@@ -150,7 +150,10 @@ struct SettingsView: View {
                     }
                     section("Startup") {
                         toggleRow("Launch at login", $model.launchAtLogin,
-                                  help: "Start AllyClicker automatically when you log in. Applies immediately.")
+                                  help: LoginItem.isAvailable
+                                      ? "Start AllyClicker automatically when you log in. Applies immediately."
+                                      : "Only the copy installed in /Applications can start at login. This one runs from elsewhere, so the setting is left to it.")
+                            .disabled(!LoginItem.isAvailable)
                     }
             }
             .padding(20)

@@ -17,4 +17,3 @@ cp -R build/AllyClicker.app "$DEST"
 open "$DEST"
 
 echo "Installed and launched $DEST"
-echo "Tip: re-toggle 'Launch at login' once so the login item points at /Applications."
