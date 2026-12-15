@@ -82,20 +82,12 @@ struct SettingsView: View {
     private var behaviorTab: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                    section("Clicking", intro: "Arm an action on the panel, then hold the cursor still over your target. When it stays put for the AutoMouse Delay, the action fires at that spot.") {
-                        ValueControl(title: "AutoMouse Delay", value: seconds($model.settings.timing.dwellTimeMouseMs),
-                                     range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,
-                                     help: "How long to hold the cursor still on the screen before the armed action fires.")
-                        ValueControl(title: "Panel button", value: seconds($model.settings.timing.dwellTimeMs),
-                                     range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,
-                                     help: "How long to dwell on a panel button to select it.")
-                        toggleRow("Default to Left Click", $model.settings.clicks.defaultLeft,
-                                  help: "After any action fires, automatically re-arm Left click.")
-                        toggleRow("Automatic Cancel", $model.settings.clicks.autoCancel,
-                                  help: "Clear the armed action after one execution (otherwise it repeats on each stop).")
-                        ValueControl(title: "Idle-disarm", value: minutes($model.settings.clicks.idleDisarmSeconds),
-                                     range: 0...15, step: 1, unit: "min",
-                                     help: "Optional safety: clear the armed action after this long with no cursor movement. 0 = never (default) — the armed action then stays until you swipe it away or pick another.")
+                    section("Startup") {
+                        toggleRow("Launch at login", $model.launchAtLogin,
+                                  help: LoginItem.isAvailable
+                                      ? "Start AllyClicker automatically when you log in. Applies immediately."
+                                      : "Only the copy installed in /Applications can start at login. This one runs from elsewhere, so the setting is left to it.")
+                            .disabled(!LoginItem.isAvailable)
                     }
                     section("Screenshots", intro: "The panel stays on screen either way.") {
                         toggleRow("Hide from screenshots and screen recordings",
@@ -112,6 +104,21 @@ struct SettingsView: View {
                         toggleRow("Fade during full-screen video",
                                   $model.settings.appearance.fadeDuringVideo,
                                   help: "While a film plays full screen, moving the pointer does not count: point at the panel to bring it back. It fades again 30 seconds later.")
+                    }
+                    section("Clicking", intro: "Arm an action on the panel, then hold the cursor still over your target. When it stays put for the AutoMouse Delay, the action fires at that spot.") {
+                        ValueControl(title: "AutoMouse Delay", value: seconds($model.settings.timing.dwellTimeMouseMs),
+                                     range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,
+                                     help: "How long to hold the cursor still on the screen before the armed action fires.")
+                        ValueControl(title: "Panel button", value: seconds($model.settings.timing.dwellTimeMs),
+                                     range: 0.10...1.50, step: 0.01, unit: "s", decimals: 2,
+                                     help: "How long to dwell on a panel button to select it.")
+                        toggleRow("Default to Left Click", $model.settings.clicks.defaultLeft,
+                                  help: "After any action fires, automatically re-arm Left click.")
+                        toggleRow("Automatic Cancel", $model.settings.clicks.autoCancel,
+                                  help: "Clear the armed action after one execution (otherwise it repeats on each stop).")
+                        ValueControl(title: "Idle-disarm", value: minutes($model.settings.clicks.idleDisarmSeconds),
+                                     range: 0...15, step: 1, unit: "min",
+                                     help: "Optional safety: clear the armed action after this long with no cursor movement. 0 = never (default) — the armed action then stays until you swipe it away or pick another.")
                     }
                     section("Drag", intro: "With Drag armed, hold still at the start point until the button presses down (Drag press), move to the destination, then hold still again until it releases (Drag release). Used for dragging and selecting.") {
                         ValueControl(title: "Drag press", value: seconds($model.settings.timing.autoSelectDownMs),
@@ -147,13 +154,6 @@ struct SettingsView: View {
                         ValueControl(title: "Move threshold", value: asDouble($model.settings.stillness.moveRadiusPx),
                                      range: 4...30, step: 1, unit: "pt",
                                      help: "Minimum movement (points) counted as a real move — resets timers and ends a drag's first phase.")
-                    }
-                    section("Startup") {
-                        toggleRow("Launch at login", $model.launchAtLogin,
-                                  help: LoginItem.isAvailable
-                                      ? "Start AllyClicker automatically when you log in. Applies immediately."
-                                      : "Only the copy installed in /Applications can start at login. This one runs from elsewhere, so the setting is left to it.")
-                            .disabled(!LoginItem.isAvailable)
                     }
             }
             .padding(20)
