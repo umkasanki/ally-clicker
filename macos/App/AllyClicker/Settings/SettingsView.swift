@@ -86,7 +86,7 @@ struct SettingsView: View {
                         toggleRow("Launch at login", $model.launchAtLogin,
                                   help: LoginItem.isAvailable
                                       ? "Start AllyClicker automatically when you log in. Applies immediately."
-                                      : "Only the copy installed in /Applications can start at login. This one runs from elsewhere, so the setting is left to it.")
+                                      : "Only a copy installed in an Applications folder can start at login. This one runs from elsewhere, so the switch is disabled here and does not show whether the installed copy starts at login.")
                             .disabled(!LoginItem.isAvailable)
                     }
                     section("Screenshots", intro: "The panel stays on screen either way.") {
